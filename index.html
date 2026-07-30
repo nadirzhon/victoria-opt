@@ -26,6 +26,7 @@
       <a href="#contacts">Контакты</a>
     </nav>
     <a class="top__phone" href="#" data-vg="phone">+7 000 000-00-00</a>
+    <button class="cartbtn" type="button" data-open-order>Заявка <b>0</b></button>
   </div>
 </header>
 <div class="hazard" aria-hidden="true"></div>
@@ -42,11 +43,35 @@
           Поставляем магазинам, монтажным бригадам и подрядчикам.
           Найдите позицию в прайсе, соберите заявку — назовём цену на весь список сразу.
         </p>
+        <div class="hero__facts">
+          <div class="fact"><b data-count data-total>617</b><span>позиций в прайсе</span></div>
+          <div class="fact"><b data-count data-cats-count>19</b><span>товарных групп</span></div>
+          <div class="fact"><b data-count data-stock-count>449</b><span>позиций на складе</span></div>
+        </div>
       </div>
-      <div class="hero__facts">
-        <div class="fact"><b data-total>617</b><span>позиций в прайсе</span></div>
-        <div class="fact"><b data-cats-count>19</b><span>товарных групп</span></div>
-        <div class="fact"><b data-stock-count>449</b><span>позиций на складе</span></div>
+      <div class="crate" aria-hidden="true">
+        <div class="crate__tilt">
+          <div class="crate__box">
+            <div class="crate__f crate__f--front">
+              <span class="crate__warn"></span>
+              <span class="crate__mark">Виктория Групп</span>
+              <span class="crate__pack">12</span>
+              <span class="crate__sub">штук в коробе</span>
+            </div>
+            <div class="crate__f crate__f--back">
+              <span class="crate__mark">Не кантовать</span>
+              <span class="crate__sub">хранить в сухом месте</span>
+            </div>
+            <div class="crate__f crate__f--right">
+              <span class="crate__sub">монтажная пена · герметик</span>
+            </div>
+            <div class="crate__f crate__f--left">
+              <span class="crate__sub">скотч · плёнка · клей</span>
+            </div>
+            <div class="crate__f crate__f--top"><span class="crate__tape"></span></div>
+            <div class="crate__f crate__f--bottom"></div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -79,10 +104,12 @@
           Остальные бренды — под конкретный запрос.
         </p>
       </div>
-      <div class="brands" data-brands></div>
+      <div class="brands" data-brands data-reveal-kids></div>
       <div class="otherbrands" data-otherbrands></div>
     </div>
   </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker__line" data-ticker></div></div>
 
   <!-- ── товарные группы ──────────────────────────────────── -->
   <section class="band band--paper2" id="groups">
@@ -97,7 +124,7 @@
           каждый день и заканчивается в самый неподходящий момент.
         </p>
       </div>
-      <div class="cats" data-cats></div>
+      <div class="cats" data-cats data-reveal-kids></div>
     </div>
   </section>
 
@@ -110,7 +137,7 @@
           <h2>Условия</h2>
         </div>
       </div>
-      <div class="terms">
+      <div class="terms" data-reveal-kids>
         <div class="term">
           <h3>Отгружаем коробами</h3>
           <p>Минимальная единица — короб. Сколько штук внутри, написано у каждой позиции в каталоге: где 6, где 12, где 100.</p>
@@ -166,6 +193,60 @@
   </section>
 
 </main>
+
+
+<!-- ── панель собранной заявки ────────────────────────────── -->
+<div class="tray">
+  <div class="hazard" aria-hidden="true"></div>
+  <div class="tray__in">
+    <div class="shell" style="display:flex;align-items:center;gap:16px">
+      <span class="tray__count">0</span>
+      <span class="tray__label">позиций в заявке</span>
+      <span class="tray__sum"></span>
+      <span class="tray__acts">
+        <button class="tray__clear" type="button">Очистить</button>
+        <button class="btn btn--signal" type="button" data-open-order>Отправить заявку</button>
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- ── окно заявки ────────────────────────────────────────── -->
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="order-title">
+  <div class="modal__card">
+    <div class="modal__head">
+      <h2 id="order-title">Заявка на расчёт</h2>
+      <button class="modal__close" type="button" aria-label="Закрыть">&times;</button>
+    </div>
+    <div class="modal__body">
+      <div class="picked"></div>
+      <div class="order-sum"></div>
+      <form class="form" novalidate>
+        <div class="field">
+          <label for="f-name">Как к вам обращаться</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="f-phone">Телефон</label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7" required>
+        </div>
+        <div class="field field--wide">
+          <label for="f-company">Компания или город (необязательно)</label>
+          <input id="f-company" name="company" type="text" autocomplete="organization">
+        </div>
+        <div class="field field--wide">
+          <label for="f-comment">Комментарий (необязательно)</label>
+          <textarea id="f-comment" name="comment" placeholder="Сроки, самовывоз или доставка, что-то ещё"></textarea>
+        </div>
+        <p class="form__msg"></p>
+        <div class="form__foot">
+          <button class="btn btn--signal" type="submit">Отправить заявку</button>
+          <p class="form__note">Перезвоним в рабочее время и назовём цену на весь список.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
 
 <footer class="foot">
   <div class="shell foot__in">

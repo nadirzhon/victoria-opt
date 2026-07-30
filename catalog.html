@@ -25,6 +25,7 @@
       <a href="index.html#contacts">Контакты</a>
     </nav>
     <a class="top__phone" href="#" data-vg="phone">+7 000 000-00-00</a>
+    <button class="cartbtn" type="button" data-open-order>Заявка <b>0</b></button>
   </div>
 </header>
 <div class="hazard" aria-hidden="true"></div>
@@ -82,6 +83,7 @@
     <div class="shell" style="display:flex;align-items:center;gap:16px">
       <span class="tray__count">0</span>
       <span class="tray__label">позиций в заявке</span>
+      <span class="tray__sum"></span>
       <span class="tray__acts">
         <button class="tray__clear" type="button">Очистить</button>
         <button class="btn btn--signal" type="button" data-open-order>Отправить заявку</button>
@@ -99,6 +101,7 @@
     </div>
     <div class="modal__body">
       <div class="picked"></div>
+      <div class="order-sum"></div>
       <form class="form" novalidate>
         <div class="field">
           <label for="f-name">Как к вам обращаться</label>

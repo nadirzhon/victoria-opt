@@ -111,7 +111,7 @@ a { color: inherit; }
 .burger { display: none; }
 
 /* ── герой ────────────────────────────────────────────────── */
-.hero { padding: 56px 0 54px; }
+.hero { padding: 40px 0 46px; }
 .hero__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 300px;
@@ -130,7 +130,7 @@ a { color: inherit; }
   color: var(--steel);
 }
 .hero__lead {
-  margin: 22px 0 0;
+  margin: 18px 0 22px;
   max-width: 46ch;
   font-size: 17px;
   color: var(--ink-70);
@@ -142,7 +142,7 @@ a { color: inherit; }
 }
 .fact {
   display: flex; align-items: baseline; gap: 12px;
-  padding: 13px 0;
+  padding: 10px 0;
   border-bottom: 1px solid var(--line);
 }
 .fact b {
@@ -152,7 +152,7 @@ a { color: inherit; }
 .fact span { font-size: 13px; color: var(--steel); }
 
 /* ── поиск в герое ────────────────────────────────────────── */
-.finder { margin-top: 40px; position: relative; }
+.finder { margin-top: 26px; position: relative; }
 .finder__box {
   display: flex; align-items: center; gap: 14px;
   background: var(--white);
@@ -577,6 +577,7 @@ a { color: inherit; }
 .picked__del:hover { color: var(--alarm); }
 
 .form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+.form[hidden] { display: none; }
 .field { display: grid; gap: 6px; }
 .field--wide { grid-column: 1 / -1; }
 .field label {
@@ -659,4 +660,350 @@ a { color: inherit; }
   .tray__in { flex-wrap: wrap; }
   .tray__acts { width: 100%; }
   .tray__acts .btn { flex: 1; }
+}
+
+/* ============================================================
+   ДВИЖЕНИЕ И ОБЪЁМ
+   Всё ниже отключается системной настройкой «уменьшить движение»
+   ============================================================ */
+
+/* ── сигнальная лента ползёт, как конвейер ────────────────── */
+.hazard {
+  background-size: 39.6px 39.6px;
+  animation: hazardRun 1.6s linear infinite;
+}
+@keyframes hazardRun { to { background-position: 39.6px 0; } }
+
+/* ── появление секций при прокрутке ───────────────────────── */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1);
+  transition-delay: var(--d, 0ms);
+}
+[data-reveal].is-in { opacity: 1; transform: none; }
+
+/* ── герой: короб в объёме ────────────────────────────────── */
+.hero__grid { grid-template-columns: minmax(0, 1fr) 340px; }
+
+.crate {
+  perspective: 900px;
+  perspective-origin: 50% 45%;
+  display: grid; place-items: center;
+  min-height: 240px;
+}
+.crate__tilt {
+  transform: rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
+  transform-style: preserve-3d;
+  transition: transform .35s cubic-bezier(.16,1,.3,1);
+}
+.crate__box {
+  --s: 98px;
+  position: relative;
+  width: calc(var(--s) * 2); height: calc(var(--s) * 1.6);
+  transform-style: preserve-3d;
+  animation: crateSpin 26s linear infinite;
+}
+@keyframes crateSpin {
+  from { transform: rotateX(-14deg) rotateY(-24deg); }
+  to   { transform: rotateX(-14deg) rotateY(336deg); }
+}
+.crate__f {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  gap: 8px;
+  background: #C7A177;
+  border: 1px solid #9C7B55;
+  box-shadow: inset 0 0 60px rgba(120, 88, 54, .35);
+}
+.crate__f--front  { transform: translateZ(var(--s)); }
+.crate__f--back   { transform: rotateY(180deg) translateZ(var(--s)); background: #B08C64; }
+.crate__f--right  { width: calc(var(--s) * 2); left: 0;
+                    transform: rotateY(90deg) translateZ(var(--s)); background: #B58F66; }
+.crate__f--left   { width: calc(var(--s) * 2); left: 0;
+                    transform: rotateY(-90deg) translateZ(var(--s)); background: #B58F66; }
+.crate__f--top    { height: calc(var(--s) * 2); top: calc(var(--s) * -0.2);
+                    transform: rotateX(90deg) translateZ(calc(var(--s) * 0.8)); background: #D2AE86; }
+.crate__f--bottom { height: calc(var(--s) * 2); top: calc(var(--s) * -0.2);
+                    transform: rotateX(-90deg) translateZ(calc(var(--s) * 0.8)); background: #8F7049; }
+
+.crate__mark {
+  font: 600 15px/1 var(--f-display);
+  letter-spacing: .18em; text-transform: uppercase; color: #4A3820;
+}
+.crate__pack {
+  font: 600 40px/1 var(--f-display);
+  color: #3A2C18;
+}
+.crate__sub {
+  font: 400 9px/1 var(--f-mono);
+  letter-spacing: .22em; text-transform: uppercase; color: #6E5836;
+}
+.crate__tape {
+  position: absolute; left: 0; right: 0; top: 50%;
+  height: 26px; transform: translateY(-50%);
+  background: rgba(226, 205, 176, .75);
+  border-block: 1px solid rgba(140, 110, 74, .5);
+}
+.crate__warn {
+  width: 26px; height: 23px;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: var(--signal);
+}
+
+/* ── цифры считаются вверх ────────────────────────────────── */
+.fact b { font-variant-numeric: tabular-nums; }
+
+/* ── факты в одну строку, чтобы поиск попадал в первый экран ─ */
+.hero__facts {
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0;
+  max-width: 560px;
+}
+.hero__facts .fact {
+  flex-direction: column; align-items: flex-start; gap: 2px;
+  padding: 12px 18px 4px 0;
+  border-bottom: 0;
+}
+.hero__facts .fact b { min-width: 0; font-size: 34px; }
+.hero__facts .fact span { font-size: 12.5px; }
+
+@media (max-width: 860px) {
+  .hero__facts { grid-auto-flow: row; max-width: none; }
+  .hero__facts .fact {
+    flex-direction: row; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px solid var(--line);
+  }
+  .hero__facts .fact b { min-width: 78px; }
+}
+
+/* ── бренд-карточки наклоняются под курсором ──────────────── */
+.brands { perspective: 1200px; }
+.brand {
+  transform-style: preserve-3d;
+  transition: transform .3s cubic-bezier(.16,1,.3,1), background .18s;
+  will-change: transform;
+  overflow: hidden;
+}
+.brand::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%),
+              rgba(242, 194, 0, .16), transparent 62%);
+  opacity: 0; transition: opacity .25s;
+  pointer-events: none;
+}
+.brand:hover::after { opacity: 1; }
+.brand__mark { transition: transform .3s cubic-bezier(.16,1,.3,1), color .18s; }
+.brand:hover .brand__mark { transform: translateZ(38px); }
+.brand__foot b { transition: transform .3s cubic-bezier(.16,1,.3,1); }
+.brand:hover .brand__foot b { transform: translateZ(22px) scale(1.08); }
+
+/* ── плитки категорий приподнимаются ──────────────────────── */
+.cat { transition: background .16s, transform .22s cubic-bezier(.16,1,.3,1), box-shadow .22s; }
+.cat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 26px -18px rgba(20, 22, 24, .5);
+  position: relative; z-index: 2;
+}
+
+/* ── строка каталога: короб снимают с полки ───────────────── */
+.row { transition: background .16s; position: relative; }
+.row::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--signal);
+  transform: scaleY(0); transform-origin: 50% 50%;
+  transition: transform .22s cubic-bezier(.16,1,.3,1);
+}
+.row:hover::before { transform: scaleY(1); }
+.pack { transition: transform .22s cubic-bezier(.16,1,.3,1), background .18s, box-shadow .22s; }
+.row:hover .pack {
+  transform: translateY(-2px) rotate(-1.5deg);
+  background: var(--signal);
+  box-shadow: 0 8px 14px -10px rgba(20, 22, 24, .7);
+}
+.add { transition: background .16s, color .16s, transform .16s; }
+.add:active { transform: scale(.96); }
+
+/* ── короб, летящий в заявку ──────────────────────────────── */
+.fly {
+  position: fixed; z-index: 200;
+  display: grid; place-items: center;
+  width: 46px; height: 34px;
+  background: var(--signal);
+  border: 1.5px solid var(--ink);
+  font: 600 15px/1 var(--f-display);
+  color: var(--ink);
+  pointer-events: none;
+}
+
+/* ── панель заявки ────────────────────────────────────────── */
+.tray {
+  transform: translateY(115%);
+  transition: transform .42s cubic-bezier(.16,1,.3,1);
+}
+.tray__count {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  transition: transform .2s cubic-bezier(.16,1,.3,1);
+}
+.tray__count.is-bump { animation: bump .42s cubic-bezier(.16,1,.3,1); }
+@keyframes bump {
+  0%   { transform: none; }
+  35%  { transform: scale(1.42) translateY(-3px); color: var(--signal); }
+  100% { transform: none; }
+}
+.tray__sum {
+  font: 400 12px/1.35 var(--f-mono);
+  color: #8A9098;
+  border-left: 1px solid #34383E;
+  padding-left: 16px;
+  white-space: nowrap;
+}
+.tray__acts .btn { position: relative; overflow: hidden; }
+.tray__acts .btn::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.55) 50%, transparent 62%);
+  transform: translateX(-120%);
+}
+.tray[data-open] .tray__acts .btn::after { animation: sheen 2.6s ease-in-out 0.5s infinite; }
+@keyframes sheen {
+  0%, 62% { transform: translateX(-120%); }
+  92%, 100% { transform: translateX(120%); }
+}
+
+/* ── кнопка корзины в шапке ───────────────────────────────── */
+.cartbtn {
+  display: inline-flex; align-items: center; gap: 9px;
+  border: 1.5px solid #3A3F45; background: transparent; color: var(--white);
+  font: 500 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase;
+  padding: 10px 13px; cursor: pointer;
+  transition: border-color .16s, color .16s, background .16s;
+}
+.cartbtn:hover { border-color: var(--signal); color: var(--signal); }
+.cartbtn b {
+  display: grid; place-items: center;
+  min-width: 21px; height: 21px; padding: 0 5px;
+  background: var(--signal); color: var(--ink);
+  font: 600 12px/1 var(--f-mono);
+  transform: scale(0); transition: transform .28s cubic-bezier(.34,1.56,.64,1);
+}
+.cartbtn[data-has] b { transform: scale(1); }
+.cartbtn[data-has] { border-color: var(--signal); }
+
+/* ── окно заявки ──────────────────────────────────────────── */
+.modal {
+  background: rgba(16, 18, 20, .78);
+  backdrop-filter: blur(7px) saturate(.85);
+  -webkit-backdrop-filter: blur(7px) saturate(.85);
+  opacity: 0; transition: opacity .28s ease;
+  perspective: 1400px;
+}
+.modal[data-open] { opacity: 1; }
+.modal__card {
+  transform: translateY(26px) rotateX(9deg) scale(.965);
+  transform-origin: 50% 0;
+  opacity: 0;
+  transition: transform .42s cubic-bezier(.16,1,.3,1), opacity .3s ease;
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .8);
+}
+.modal[data-open] .modal__card { transform: none; opacity: 1; }
+
+.picked__row {
+  animation: pickIn .38s cubic-bezier(.16,1,.3,1) backwards;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes pickIn {
+  from { opacity: 0; transform: translateX(-14px); }
+}
+.picked__row.is-out {
+  animation: pickOut .26s ease forwards;
+}
+@keyframes pickOut {
+  to { opacity: 0; transform: translateX(22px); height: 0; padding-block: 0; }
+}
+.picked__units {
+  font: 400 11px/1 var(--f-mono);
+  color: var(--steel);
+  white-space: nowrap;
+}
+.picked__row { grid-template-columns: minmax(0,1fr) 96px 92px 32px; }
+.qty input { transition: transform .18s cubic-bezier(.34,1.56,.64,1); }
+.qty input.is-bump { transform: scale(1.22); }
+
+.order-sum {
+  display: flex; flex-wrap: wrap; gap: 8px 22px;
+  margin-top: 14px; padding: 12px 14px;
+  background: var(--ink); color: var(--white);
+}
+.order-sum:empty { display: none; }
+.order-sum span { font: 400 12px/1.4 var(--f-mono); color: #A8ADB4; }
+.order-sum b { font: 600 17px/1 var(--f-display); color: var(--white); margin-right: 6px; }
+
+/* ── галочка успеха ───────────────────────────────────────── */
+.done { display: grid; place-items: center; padding: 34px 20px 6px; }
+.done svg { width: 74px; height: 74px; }
+.done circle, .done path {
+  stroke-dasharray: 260; stroke-dashoffset: 260;
+  animation: draw .8s cubic-bezier(.16,1,.3,1) forwards;
+}
+.done path { animation-delay: .34s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.done p { margin: 16px 0 0; text-align: center; font-size: 15.5px; }
+
+/* ── подсказки поиска выезжают ────────────────────────────── */
+.finder__hits[data-open] { animation: hitsIn .26s cubic-bezier(.16,1,.3,1); }
+@keyframes hitsIn { from { opacity: 0; transform: translateY(-8px); } }
+.hit { transition: background .14s, padding-left .18s; }
+.hit:hover { padding-left: 22px; }
+.hit__add {
+  border: 1.5px solid var(--ink); background: var(--white); color: var(--ink);
+  font: 500 11px/1 var(--f-mono); letter-spacing: .07em; text-transform: uppercase;
+  padding: 9px 11px; cursor: pointer; white-space: nowrap;
+}
+.hit__add:hover { background: var(--ink); color: var(--white); }
+.hit__add[data-in] { background: var(--signal); border-color: var(--signal); }
+.hit { grid-template-columns: 62px minmax(0, 1fr) auto auto; }
+.hit__link { text-decoration: none; color: inherit; display: block; }
+
+/* ── лента брендов ────────────────────────────────────────── */
+.ticker {
+  overflow: hidden;
+  background: var(--ink);
+  border-block: 1px solid #2A2E33;
+  padding: 13px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.ticker__line { display: flex; width: max-content; animation: tick 38s linear infinite; }
+.ticker span {
+  font: 500 15px/1 var(--f-display);
+  letter-spacing: .1em; text-transform: uppercase;
+  color: #6E7681; padding: 0 26px; white-space: nowrap;
+}
+.ticker span::after { content: '·'; margin-left: 26px; color: #3C4148; }
+@keyframes tick { to { transform: translateX(-50%); } }
+.ticker:hover .ticker__line { animation-play-state: paused; }
+
+@media (max-width: 1180px) {
+  .hero__grid { grid-template-columns: minmax(0, 1fr) 290px; }
+  .crate__box { --s: 86px; }
+}
+@media (max-width: 860px) {
+  .hero__grid { grid-template-columns: 1fr; }
+  .crate { min-height: 250px; order: -1; }
+  .crate__box { --s: 88px; }
+  .tray__sum { display: none; }
+  .picked__row { grid-template-columns: minmax(0,1fr) 92px 32px; }
+  .picked__units { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hazard, .crate__box, .ticker__line, .tray[data-open] .tray__acts .btn::after { animation: none; }
+  [data-reveal] { opacity: 1; transform: none; }
+  .modal__card { transform: none; opacity: 1; }
+  .done circle, .done path { stroke-dashoffset: 0; animation: none; }
 }
