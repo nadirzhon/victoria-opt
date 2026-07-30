@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Каталог — Виктория Групп</title>
+<meta name="description" content="617 позиций строительной химии и расходников оптом: пены, герметики, клеи, аэрозоли, плёнки, скотчи, перчатки. Tytan, Kudo, Rich, Момент.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23141618'/><text x='16' y='23' font-family='Arial Narrow,sans-serif' font-weight='700' font-size='20' fill='%23F2C200' text-anchor='middle'>В</text></svg>">
+</head>
+<body>
+<a class="skip" href="#main">К каталогу</a>
+
+<header class="top">
+  <div class="shell top__in">
+    <a class="logo" href="index.html">Виктория<span>·</span>Групп</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav">Меню</button>
+    <nav id="nav">
+      <a href="catalog.html" aria-current="page">Каталог<span data-cart-badge></span></a>
+      <a href="index.html#brands">Бренды</a>
+      <a href="index.html#terms">Условия</a>
+      <a href="index.html#contacts">Контакты</a>
+    </nav>
+    <a class="top__phone" href="#" data-vg="phone">+7 000 000-00-00</a>
+  </div>
+</header>
+<div class="hazard" aria-hidden="true"></div>
+
+<main id="main">
+  <div class="shell cat-head">
+    <p class="eyebrow">Прайс · <span data-total>617</span> позиций</p>
+    <h1 data-title>Каталог</h1>
+    <p>
+      Цены оптовые и зависят от объёма, поэтому в каталоге их нет.
+      Отметьте нужные позиции кнопкой «В заявку», укажите количество коробов —
+      и мы посчитаем весь список одним ответом.
+    </p>
+  </div>
+
+  <div class="tools">
+    <div class="shell tools__in">
+      <div class="tools__row">
+        <div class="search">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="6.2" stroke="#141618" stroke-width="2"/>
+            <path d="M13.6 13.6 18 18" stroke="#141618" stroke-width="2" stroke-linecap="square"/>
+          </svg>
+          <label class="skip" for="cat-search">Поиск по каталогу</label>
+          <input id="cat-search" type="search" autocomplete="off" placeholder="Название, бренд, объём…">
+          <button type="button" aria-label="Очистить поиск">×</button>
+        </div>
+        <label class="skip" for="cat-select">Товарная группа</label>
+        <select class="sel" id="cat-select" data-cat-select></select>
+        <label class="toggle">
+          <input type="checkbox" data-stock-only>
+          Только то, что на складе
+        </label>
+      </div>
+      <div class="tools__row" style="margin-top:10px">
+        <div class="chips" data-brand-chips></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shell">
+    <div class="result-bar">
+      <span>Найдено: <span data-found>0</span></span>
+      <button type="button" data-reset hidden>Сбросить фильтры</button>
+    </div>
+    <div data-list></div>
+    <div style="height:110px"></div>
+  </div>
+</main>
+
+<!-- ── панель собранной заявки ────────────────────────────── -->
+<div class="tray">
+  <div class="hazard" aria-hidden="true"></div>
+  <div class="tray__in">
+    <div class="shell" style="display:flex;align-items:center;gap:16px">
+      <span class="tray__count">0</span>
+      <span class="tray__label">позиций в заявке</span>
+      <span class="tray__acts">
+        <button class="tray__clear" type="button">Очистить</button>
+        <button class="btn btn--signal" type="button" data-open-order>Отправить заявку</button>
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- ── окно заявки ────────────────────────────────────────── -->
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="order-title">
+  <div class="modal__card">
+    <div class="modal__head">
+      <h2 id="order-title">Заявка на расчёт</h2>
+      <button class="modal__close" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <div class="modal__body">
+      <div class="picked"></div>
+      <form class="form" novalidate>
+        <div class="field">
+          <label for="f-name">Как к вам обращаться</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="f-phone">Телефон</label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7" required>
+        </div>
+        <div class="field field--wide">
+          <label for="f-company">Компания или город (необязательно)</label>
+          <input id="f-company" name="company" type="text" autocomplete="organization">
+        </div>
+        <div class="field field--wide">
+          <label for="f-comment">Комментарий (необязательно)</label>
+          <textarea id="f-comment" name="comment" placeholder="Сроки, самовывоз или доставка, что-то ещё"></textarea>
+        </div>
+        <p class="form__msg"></p>
+        <div class="form__foot">
+          <button class="btn btn--signal" type="submit">Отправить заявку</button>
+          <p class="form__note">Перезвоним в рабочее время и назовём цену на весь список.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="shell foot__in">
+    <span>© <span data-year>2026</span> <span data-vg="company">Виктория Групп</span></span>
+    <span data-vg-need="legal" data-vg="legal"></span>
+    <a href="index.html">Главная</a>
+    <a href="index.html#contacts">Контакты</a>
+  </div>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="data/products.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
