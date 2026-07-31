@@ -155,7 +155,7 @@ def main(path):
     }
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write('/* Каталог. Генерируется из прайса — вручную не править. */\n')
-        f.write('window.VG_DATA = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
+        f.write('window.SF_DATA = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
 
     print('Готово: %d позиций, %d категорий' % (len(products), len(cats)))
     print('На складе: %d, под заказ: %d' % (

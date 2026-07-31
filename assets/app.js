@@ -1,12 +1,13 @@
 /* ============================================================
-   Виктория Групп — логика сайта.
-   Каталог, поиск, заявка, движение. Без сборки и зависимостей.
+   СТРОЙФЛЕКС — логика сайта.
+   Каталог, поиск, заявка, 3D-сцена, движение.
+   Без сборки и без библиотек: один файл, открывается с диска.
    ============================================================ */
 (() => {
   'use strict';
 
-  const CFG = window.VG || {};
-  const CART_KEY = 'vg_order_v1';
+  const CFG = window.SF || {};
+  const CART_KEY = 'sf_order_v1';
   const FEATURED = ['Tytan', 'Kudo', 'Rich', 'Момент'];
   const CALM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -24,20 +25,109 @@
   };
 
   /* ── данные ─────────────────────────────────────────────── */
-  let DB = window.VG_DATA;
+  const DB = window.SF_DATA;
   DB.products.forEach((p) => { p._s = norm([p.name, p.brand || '', p.cat].join(' ')); });
   const byId = (id) => DB.products.find((p) => p.id === id);
   const match = (p, tokens) => tokens.every((t) => p._s.includes(t));
   const tokenize = (q) => norm(q).split(' ').filter(Boolean);
 
-  const packBox = (pack) => pack
-    ? `<span class="pack"><b>${pack}</b><i>в коробе</i></span>`
-    : `<span class="pack pack--none"><b>—</b><i>поштучно</i></span>`;
+  /* ============================================================
+     КАРТИНКА ПОЗИЦИИ
+
+     Фотографий пока нет, поэтому каждая позиция получает
+     «этикетку» своей товарной группы: пиктограмма + цвет.
+     Как только фото появятся — они автоматически встанут на это
+     место. Достаточно положить файлы в assets/photos/ и
+     пересобрать список: python3 tools/scan-photos.py
+     ============================================================ */
+  const PHOTOS = window.SF_PHOTOS || {};
+  const CAT_PHOTOS = window.SF_CAT_PHOTOS || {};
+
+  const I = (d) =>
+    `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+
+  const ICONS = {
+    /* баллон монтажной пены */
+    foam: I('<path d="M11 12h10v16a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2z"/><path d="M14 12V8h4v4M16 8V4"/><path d="M11 18h10"/>'),
+    /* картридж герметика */
+    cartridge: I('<path d="M8 9h16v18H8z"/><path d="M24 13h4l-1 6h-3"/><path d="M8 14h16"/>'),
+    /* тюбик клея */
+    glue: I('<path d="M13 11h6l2 17a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2z"/><path d="M14 11V7h4v4M16 7V4"/>'),
+    /* канистра растворителя */
+    canister: I('<path d="M9 11h14v19H9z"/><path d="M14 11V7h5v4"/><path d="M19 4h5v5"/><path d="M9 17h14"/>'),
+    /* аэрозольный баллон */
+    spray: I('<path d="M11 12h9v18h-9z"/><path d="M13 12V8h5v4"/><path d="M23 6h3M23 10h4M24 14h3"/>'),
+    /* рулон плёнки */
+    film: I('<ellipse cx="11" cy="16" rx="4" ry="10"/><path d="M11 6h11v20H11"/><ellipse cx="22" cy="16" rx="4" ry="10"/>'),
+    /* тент с люверсами */
+    tarp: I('<path d="M4 8h24v16H4z"/><circle cx="8" cy="12" r="1.4"/><circle cx="24" cy="12" r="1.4"/><circle cx="8" cy="20" r="1.4"/><circle cx="24" cy="20" r="1.4"/><path d="M4 28l24-4"/>'),
+    /* сетка */
+    mesh: I('<path d="M5 6h22v22H5z"/><path d="M12 6v22M19 6v22M5 13h22M5 20h22"/>'),
+    /* рулон ленты */
+    tape: I('<circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="4"/><path d="M25 10l4-2M25 22l4 2"/>'),
+    /* профиль уплотнителя */
+    seal: I('<path d="M6 9h20v6H12v12H6z"/><path d="M12 15h14v12H12"/>'),
+    /* перчатка */
+    glove: I('<path d="M10 14V8a2 2 0 0 1 4 0v6M14 14V6a2 2 0 0 1 4 0v8M18 14V8a2 2 0 0 1 4 0v10c0 6-3 10-6 10h-4c-3 0-6-3-6-7v-4a2 2 0 0 1 4 0"/>'),
+    /* мешок */
+    bag: I('<path d="M11 4h10l-2 4H13z"/><path d="M13 8c-3 4-5 9-5 13 0 4 3 7 8 7s8-3 8-7c0-4-2-9-5-13"/>'),
+    /* пистолет для пены */
+    gun: I('<path d="M8 8h14v6H8z"/><path d="M22 11h6"/><path d="M12 14l-2 9h5l2-9"/><path d="M13 20c-3 1-5 3-5 6"/>'),
+    /* короб — общий случай */
+    box: I('<path d="M16 3 29 9v14l-13 6-13-6V9z"/><path d="M3 9l13 6 13-6M16 15v14"/>'),
+  };
+
+  /* Правила подбора: первое совпадение выигрывает.
+     Новая товарная группа без правила получит обычный короб. */
+  const CAT_LOOK = [
+    // \w в JS не знает кириллицы, поэтому окончание описываем точками
+    [/монтажн.{0,3}\s+кле/i, 'cartridge', '#2E7DB8', '#E4EFF7'],
+    [/пен/i,              'foam',      '#D2601A', '#FBEDE2'],
+    [/герметик|анкер/i,   'cartridge', '#2E7DB8', '#E4EFF7'],
+    [/кле[йя]/i,          'glue',      '#6C4FB8', '#EDE9F8'],
+    [/растворител/i,      'canister',  '#3E8E6B', '#E6F2EC'],
+    [/аэрозол/i,          'spray',     '#C0392B', '#FAE9E7'],
+    [/пл[её]нк/i,         'film',      '#4A90A4', '#E7F1F4'],
+    [/тент/i,             'tarp',      '#7C6A46', '#F1EDE3'],
+    [/сетк|серпянк/i,     'mesh',      '#5A7D2A', '#EDF3E2'],
+    [/скотч/i,            'tape',      '#C99700', '#FAF2DA'],
+    [/лент/i,             'tape',      '#B07A20', '#F7EEDD'],
+    [/уплотнител/i,       'seal',      '#6E7681', '#EDEFF1'],
+    [/перчатк/i,          'glove',     '#A8437A', '#F8E8F0'],
+    [/мешк|тряпк/i,       'bag',       '#4A5058', '#EBEDEF'],
+    [/пистолет|баллон/i,  'gun',       '#37474F', '#E9ECEE'],
+  ];
+
+  const lookCache = new Map();
+  function lookOf(cat) {
+    if (lookCache.has(cat)) return lookCache.get(cat);
+    const hit = CAT_LOOK.find(([re]) => re.test(cat));
+    const look = hit
+      ? { ico: hit[1], hue: hit[2], tint: hit[3] }
+      : { ico: 'box', hue: '#8A6B45', tint: '#F2EDE5' };
+    lookCache.set(cat, look);
+    return look;
+  }
+
+  // своё фото позиции важнее общего фото товарной группы
+  const photoOf = (p) => p.photo || PHOTOS[p.id] || CAT_PHOTOS[p.catSlug] || '';
+
+  function thumb(p) {
+    const look = lookOf(p.cat);
+    const src = photoOf(p);
+    const inner = src
+      ? `<img src="assets/photos/${esc(src)}" alt="" loading="lazy" decoding="async">`
+      : ICONS[look.ico];
+    return `<span class="thumb${p.pack > 1 ? "" : " thumb--none"}"
+                  style="--hue:${look.hue};--tint:${look.tint}">${inner}<span
+                  class="thumb__pack">${p.pack > 1 ? "×" + p.pack : "шт"}</span></span>`;
+  }
 
   /* ── контакты из config.js ──────────────────────────────── */
   function fillConfig() {
-    $$('[data-vg]').forEach((el) => {
-      const key = el.dataset.vg;
+    $$('[data-sf]').forEach((el) => {
+      const key = el.dataset.sf;
       const val = CFG[key];
       if (!val) return;
       if (el.tagName === 'A') {
@@ -46,14 +136,41 @@
         if (key === 'whatsapp') el.href = 'https://wa.me/' + val;
         if (key === 'telegram') el.href = 'https://t.me/' + val;
       }
-      el.textContent = val;
+      el.textContent = key === 'telegram' ? '@' + val : val;
     });
-    $$('[data-vg-need]').forEach((el) => { if (!CFG[el.dataset.vgNeed]) el.remove(); });
+
+    // кнопки «написать»: ведут в мессенджер, а если его нет — на почту
+    $$('[data-sf-link]').forEach((el) => {
+      const want = el.dataset.sfLink;
+      if (want === 'telegram' && CFG.telegram) { el.href = 'https://t.me/' + CFG.telegram; }
+      else if (want === 'whatsapp' && CFG.whatsapp) { el.href = 'https://wa.me/' + CFG.whatsapp; }
+      else if (CFG.telegram) { el.href = 'https://t.me/' + CFG.telegram; el.textContent = 'Написать в Telegram'; }
+      else if (CFG.whatsapp) { el.href = 'https://wa.me/' + CFG.whatsapp; el.textContent = 'Написать в WhatsApp'; }
+      else if (CFG.email) { el.href = 'mailto:' + CFG.email; el.textContent = 'Написать на почту'; }
+      else if (CFG.phoneDigits) { el.href = 'tel:+' + CFG.phoneDigits; el.textContent = 'Позвонить'; }
+      else { el.remove(); return; }
+      if (el.href.startsWith('http')) { el.target = '_blank'; el.rel = 'noopener'; }
+    });
+
+    $$('[data-sf-need]').forEach((el) => { if (!CFG[el.dataset.sfNeed]) el.remove(); });
+
+    const title = $('.top__phone');
+    if (title && !CFG.phone) title.remove();
   }
 
   function initBurger() {
     const btn = $('.burger'), nav = $('.top nav');
     if (!btn || !nav) return;
+
+    // на узкой шапке номер не помещается — дублируем его первым пунктом меню
+    if (CFG.phone && CFG.phoneDigits && !$('.nav__phone', nav)) {
+      const tel = document.createElement('a');
+      tel.className = 'nav__phone';
+      tel.href = 'tel:+' + CFG.phoneDigits;
+      tel.textContent = CFG.phone;
+      nav.prepend(tel);
+    }
+
     btn.addEventListener('click', () => {
       const open = nav.hasAttribute('data-open');
       nav.toggleAttribute('data-open', !open);
@@ -82,7 +199,7 @@
   }
 
   function saveCart() {
-    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch {}
     paintCart();
   }
 
@@ -141,9 +258,9 @@
 
     chip.animate([
       { transform: 'translate(0,0) scale(1) rotate(0deg)', opacity: 1 },
-      { transform: `translate(${dx * 0.45}px, ${dy * 0.45 - 70}px) scale(1.15) rotate(-14deg)`, opacity: 1, offset: 0.55 },
-      { transform: `translate(${dx}px, ${dy}px) scale(.3) rotate(8deg)`, opacity: 0 },
-    ], { duration: 720, easing: 'cubic-bezier(.5,.05,.35,1)' }).onfinish = () => chip.remove();
+      { transform: `translate(${dx * .45}px, ${dy * .45 - 74}px) scale(1.18) rotate(-14deg)`, opacity: 1, offset: .55 },
+      { transform: `translate(${dx}px, ${dy}px) scale(.28) rotate(10deg)`, opacity: 0 },
+    ], { duration: 740, easing: 'cubic-bezier(.5,.05,.35,1)' }).onfinish = () => chip.remove();
   }
 
   function bumpCounter() {
@@ -188,8 +305,8 @@
       const q = encodeURIComponent(input.value.trim());
       hits.innerHTML = found.slice(0, 6).map((p) => `
         <div class="hit">
-          ${packBox(p.pack)}
-          <a class="hit__link hit__name" href="catalog.html?q=${q}#${p.id}">${esc(p.name)}</a>
+          ${thumb(p)}
+          <a class="hit__link" href="catalog.html?q=${q}#${p.id}">${esc(p.name)}</a>
           <span class="hit__meta">${esc(p.cat)}</span>
           <button class="hit__add" type="button" data-id="${p.id}">+ в заявку</button>
         </div>`).join('') +
@@ -257,14 +374,19 @@
     }
 
     if (catsWrap) {
-      catsWrap.innerHTML = DB.categories.map((c) => `
-        <a class="cat" href="catalog.html?cat=${encodeURIComponent(c.name)}">
+      catsWrap.innerHTML = DB.categories.map((c) => {
+        const look = lookOf(c.name);
+        return `
+        <a class="cat" href="catalog.html?cat=${encodeURIComponent(c.name)}"
+           style="--hue:${look.hue};--tint:${look.tint}">
+          <span class="cat__ico">${ICONS[look.ico]}</span>
           <span class="cat__top">
             <h3>${esc(c.name)}</h3>
             <span class="cat__n">${c.count}</span>
           </span>
           <p>${esc(c.note)}</p>
-        </a>`).join('');
+        </a>`;
+      }).join('');
     }
 
     const ticker = $('[data-ticker]');
@@ -277,12 +399,94 @@
 
     $$('[data-total]').forEach((el) => { el.textContent = DB.total; });
     $$('[data-cats-count]').forEach((el) => { el.textContent = DB.categories.length; });
+    $$('[data-brands-count]').forEach((el) => { el.textContent = DB.brands.length; });
     $$('[data-stock-count]').forEach((el) => {
       el.textContent = DB.products.filter((p) => p.stock).length;
     });
   }
 
-  /* ── наклон карточек под курсором ───────────────────────── */
+  /* ============================================================
+     3D: ПАЛЛЕТА КОРОБОВ В ГЕРОЕ
+     Шесть коробов складываются в штабель при загрузке страницы,
+     штабель медленно вращается и наклоняется вслед за курсором.
+     ============================================================ */
+  function topPacks(n) {
+    const counts = new Map();
+    DB.products.forEach((p) => {
+      if (!p.pack) return;
+      counts.set(p.pack, (counts.get(p.pack) || 0) + 1);
+    });
+    const list = Array.from(counts, ([pack, k]) => ({ pack, k }))
+      .sort((a, b) => b.k - a.k).slice(0, n).map((x) => x.pack);
+    while (list.length < n) list.push(12);
+    return list;
+  }
+
+  function initRig() {
+    const rig = $('[data-rig]');
+    if (!rig) return;
+
+    const packs = topPacks(6);
+    const name = esc(CFG.company || 'Стройфлекс');
+
+    // нижний ряд — четыре короба, верхний — два по центру
+    const spots = [
+      ['-.5', '.5', '-.5'], ['.5', '.5', '-.5'],
+      ['-.5', '.5', '.5'],  ['.5', '.5', '.5'],
+      ['-.5', '-.5', '0'],  ['.5', '-.5', '0'],
+    ];
+
+    const front = (i) => {
+      if (i % 3 === 1) {
+        return `<span class="bx__warn"></span>
+                <span class="bx__mark">не кантовать</span>
+                <span class="bx__sub">хранить в сухом месте</span>`;
+      }
+      if (i % 3 === 2) {
+        return `<span class="bx__bars">${'<s></s>'.repeat(13)}</span>
+                <span class="bx__sub">партия · склад · опт</span>`;
+      }
+      return `<span class="bx__mark">${name}</span>
+              <span class="bx__n">${packs[i]}</span>
+              <span class="bx__sub">штук в коробе</span>`;
+    };
+
+    const boxes = spots.map(([x, y, z], i) => `
+      <div class="bx" style="
+        --x:calc(var(--w) * ${x}); --y:calc(var(--h) * ${y}); --z:calc(var(--d) * ${z});
+        --dly:${140 + i * 120}ms">
+        <span class="bx__f bx__f--fr">${front(i)}</span>
+        <span class="bx__f bx__f--bk"><span class="bx__mark">${name}</span><span class="bx__sub">строительная химия</span></span>
+        <span class="bx__f bx__f--rt"><span class="bx__sub">оптом · коробами</span></span>
+        <span class="bx__f bx__f--lf"><span class="bx__sub">пена · герметик · скотч</span></span>
+        <span class="bx__f bx__f--tp"><span class="bx__tape"></span></span>
+        <span class="bx__f bx__f--bt"></span>
+      </div>`).join('');
+
+    rig.innerHTML = `
+      <div class="rig__shadow"></div>
+      <div class="pal">
+        <div class="pal__deck"></div>
+        <div class="pal__rail pal__rail--a"></div>
+        <div class="pal__rail pal__rail--b"></div>
+      </div>${boxes}`;
+
+    // наклон вслед за курсором
+    const tilt = $('.rig__tilt');
+    const area = $('.hero') || rig;
+    if (!tilt || CALM) return;
+    area.addEventListener('pointermove', (e) => {
+      const r = area.getBoundingClientRect();
+      tilt.style.setProperty('--ty', ((e.clientX - r.left) / r.width - .5) * 24 + 'deg');
+      tilt.style.setProperty('--tx', (.5 - (e.clientY - r.top) / r.height) * 18 + 'deg');
+    });
+    area.addEventListener('pointerleave', () => {
+      tilt.style.setProperty('--ty', '0deg');
+      tilt.style.setProperty('--tx', '0deg');
+    });
+  }
+
+  /* ── наклон карточек брендов под курсором ───────────────── */
   function initTilt(root) {
     if (CALM) return;
     $$('.brand', root).forEach((card) => {
@@ -291,7 +495,7 @@
         const px = (e.clientX - r.left) / r.width;
         const py = (e.clientY - r.top) / r.height;
         card.style.transform =
-          `rotateY(${(px - 0.5) * 9}deg) rotateX(${(0.5 - py) * 9}deg) translateZ(6px)`;
+          `rotateY(${(px - .5) * 10}deg) rotateX(${(.5 - py) * 10}deg) translateZ(8px)`;
         card.style.setProperty('--mx', px * 100 + '%');
         card.style.setProperty('--my', py * 100 + '%');
       });
@@ -299,15 +503,67 @@
     });
   }
 
+  /* ── кнопки притягиваются к курсору ─────────────────────── */
+  function initMagnet() {
+    if (CALM) return;
+    $$('[data-magnet]').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const dx = (e.clientX - r.left - r.width / 2) / r.width;
+        const dy = (e.clientY - r.top - r.height / 2) / r.height;
+        el.style.transform = `translate(${dx * 12}px, ${dy * 7}px)`;
+      });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+  }
+
+  /* ── полоса прочтения страницы ──────────────────────────── */
+  function initProgress() {
+    const bar = $('.progress');
+    if (!bar) return;
+    const paint = () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.setProperty('--p', h > 0 ? Math.min(1, window.scrollY / h) : 0);
+    };
+    window.addEventListener('scroll', paint, { passive: true });
+    window.addEventListener('resize', paint);
+    paint();
+  }
+
+  /* ── сцена героя уезжает при прокрутке ──────────────────── */
+  function initParallax() {
+    if (CALM) return;
+    const hero = $('.hero');
+    if (!hero) return;
+    const floor = $('.hero__floor', hero);
+    const beam = $('.hero__beam', hero);
+    const rig = $('.rig', hero);
+    let queued = false;
+
+    const paint = () => {
+      queued = false;
+      const y = Math.min(window.scrollY, 900);
+      if (floor) floor.style.transform = `perspective(760px) rotateX(75deg) translateY(${y * -.14}px)`;
+      if (beam) beam.style.transform = `translateY(${y * .1}px)`;
+      if (rig) rig.style.transform = `translateY(${y * .09}px)`;
+    };
+
+    window.addEventListener('scroll', () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(paint);
+    }, { passive: true });
+  }
+
   /* ── появление при прокрутке ────────────────────────────── */
   function initReveal() {
     $$('[data-reveal-kids]').forEach((wrap) => {
       Array.from(wrap.children).forEach((kid, i) => {
         kid.setAttribute('data-reveal', '');
-        kid.style.setProperty('--d', Math.min(i, 8) * 70 + 'ms');
+        kid.style.setProperty('--d', Math.min(i, 6) * 45 + 'ms');
       });
     });
-    $$('.band__head, .finder, .hero__facts').forEach((el) => el.setAttribute('data-reveal', ''));
+    $$('.band__head, .finder, .hero__facts, .cta-card').forEach((el) => el.setAttribute('data-reveal', ''));
 
     if (CALM || !('IntersectionObserver' in window)) {
       $$('[data-reveal]').forEach((el) => el.classList.add('is-in'));
@@ -317,15 +573,15 @@
       entries.forEach((en) => {
         if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+      // запас снизу: блок проявляется до того, как въедет в экран
+    }, { rootMargin: '0px 0px 14% 0px', threshold: .01 });
     $$('[data-reveal]').forEach((el) => io.observe(el));
   }
 
   /* ── цифры считаются вверх ──────────────────────────────── */
   function initCount() {
     const nums = $$('[data-count]');
-    if (!nums.length) return;
-    if (CALM || !('IntersectionObserver' in window)) return;
+    if (!nums.length || CALM || !('IntersectionObserver' in window)) return;
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         if (!en.isIntersecting) return;
@@ -340,7 +596,7 @@
         };
         requestAnimationFrame(tick);
       });
-    }, { threshold: 0.6 });
+    }, { threshold: .6 });
     nums.forEach((n) => io.observe(n));
   }
 
@@ -460,13 +716,14 @@
       list.innerHTML = Array.from(groups, ([cat, prods]) => `
         <section class="group">
           <div class="group__head">
+            <span class="group__ico">${ICONS[lookOf(cat).ico]}</span>
             <h2>${esc(cat)}</h2>
-            <span>${prods.length}</span>
+            <span class="group__n">${prods.length}</span>
           </div>
           <div class="rows">
             ${prods.map((p) => `
               <div class="row" id="${p.id}">
-                ${packBox(p.pack)}
+                ${thumb(p)}
                 <span class="row__name">${esc(p.name)}</span>
                 <span class="row__brand${p.brand && FEATURED.includes(p.brand) ? ' row__brand--star' : ''}">${esc(p.brand || 'без бренда')}</span>
                 <span class="row__stock${p.stock ? '' : ' row__stock--order'}">${p.stock ? 'на складе' : 'под заказ'}</span>
@@ -489,11 +746,13 @@
     const bodyHTML = body.innerHTML;
     let lastFocus = null;
 
-    // после экрана «отправлено» разметка тела перерисовывается,
+    // после экрана «отправлено» тело перерисовывается,
     // поэтому узлы ищем каждый раз заново, а не запоминаем
     const picked = () => $('.picked', modal);
     const sumBox = () => $('.order-sum', modal);
+    const termsBox = () => $('.order-terms', modal);
     const form = () => $('.form', modal);
+
     const sumHTML = () => {
       const t = totals();
       return `
@@ -501,6 +760,13 @@
         <span><b>${t.boxes}</b>${plural(t.boxes, 'короб', 'короба', 'коробов')}</span>
         <span><b>${t.units}</b>${plural(t.units, 'штука', 'штуки', 'штук')} всего</span>`;
     };
+
+    const termsHTML = () => [
+      CFG.minOrder && `Минимальный заказ ${CFG.minOrder}`,
+      CFG.minUnit && `Отгрузка ${CFG.minUnit}`,
+      CFG.delivery && `Доставка ${CFG.delivery}`,
+      CFG.paymentNote,
+    ].filter(Boolean).map((s) => `<span>${esc(s)}</span>`).join('');
 
     function paintPicked() {
       const ids = cartIds();
@@ -512,6 +778,7 @@
             <a class="btn btn--ghost" href="catalog.html">Открыть каталог</a>
           </div>`;
         sumBox().innerHTML = '';
+        termsBox().innerHTML = '';
         form().hidden = true;
         return;
       }
@@ -521,18 +788,20 @@
         const units = cart[id] * (p.pack || 1);
         return `
           <div class="picked__row" style="--d:${Math.min(i, 10) * 45}ms">
+            ${thumb(p)}
             <span>${esc(p.name)}</span>
             <span class="qty">
               <button type="button" data-dec="${id}" aria-label="Убрать короб">−</button>
               <input type="number" min="1" max="999" value="${cart[id]}" data-qty="${id}" aria-label="Коробов">
               <button type="button" data-inc="${id}" aria-label="Добавить короб">+</button>
             </span>
-            <span class="picked__units">${p.pack ? `× ${p.pack} = ${units} шт` : `${units} шт`}</span>
+            <span class="picked__units">${p.pack > 1 ? `× ${p.pack} = ${units} шт` : `${units} шт`}</span>
             <button class="picked__del" type="button" data-del="${id}" aria-label="Удалить позицию">×</button>
           </div>`;
       }).join('');
 
       sumBox().innerHTML = sumHTML();
+      termsBox().innerHTML = termsHTML();
     }
 
     function openModal() {
@@ -600,7 +869,7 @@
         const u = el?.closest('.picked__row')?.querySelector('.picked__units');
         if (u) {
           const units = cart[id] * (p.pack || 1);
-          u.textContent = p.pack ? `× ${p.pack} = ${units} шт` : `${units} шт`;
+          u.textContent = p.pack > 1 ? `× ${p.pack} = ${units} шт` : `${units} шт`;
         }
       });
       sumBox().innerHTML = sumHTML();
@@ -619,10 +888,10 @@
       const lines = cartIds().map((id, i) => {
         const p = byId(id);
         const units = cart[id] * (p.pack || 1);
-        return `${i + 1}. ${p.name} — ${cart[id]} ${p.pack ? `кор. × ${p.pack} = ${units} шт` : 'шт'}`;
+        return `${i + 1}. ${p.name} — ${cart[id]} ${p.pack > 1 ? `кор. × ${p.pack} = ${units} шт` : "шт"}`;
       });
       return [
-        'ЗАЯВКА С САЙТА',
+        `ЗАЯВКА С САЙТА · ${CFG.company || ''}`.trim(),
         `Имя: ${f.name}`,
         `Телефон: ${f.phone}`,
         f.company ? `Компания: ${f.company}` : '',
@@ -636,7 +905,7 @@
     function showDone(text) {
       body.innerHTML = `
         <div class="done">
-          <svg viewBox="0 0 100 100" fill="none" stroke="#1F7A3D" stroke-width="5" stroke-linecap="round">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#17A05A" stroke-width="5" stroke-linecap="round">
             <circle cx="50" cy="50" r="42"/>
             <path d="M30 52 L44 66 L71 37"/>
           </svg>
@@ -655,7 +924,7 @@
       };
       const m = $('.form__msg');
       if (!f.name || !f.phone) {
-        m.textContent = 'Заполните имя и телефон — без них мы не сможем перезвонить.';
+        m.textContent = 'Заполните имя и телефон — без них мы не сможем ответить.';
         m.className = 'form__msg form__msg--err';
         return;
       }
@@ -672,7 +941,7 @@
           });
           if (!res.ok) throw new Error(res.status);
           cart = {}; saveCart();
-          showDone('Заявка отправлена. Перезвоним в рабочее время и назовём цену на весь список.');
+          showDone('Заявка отправлена. Ответим в рабочее время и назовём цену на весь список.');
           setTimeout(closeModal, 2600);
         } catch {
           m.textContent = 'Не получилось отправить. Заявка скопирована в буфер обмена — пришлите её нам напрямую.';
@@ -683,10 +952,10 @@
         return;
       }
 
-      const url = CFG.whatsapp
-        ? `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(text)}`
-        : CFG.telegram
-          ? `https://t.me/${CFG.telegram}?text=${encodeURIComponent(text)}`
+      const url = CFG.telegram
+        ? `https://t.me/${CFG.telegram}?text=${encodeURIComponent(text)}`
+        : CFG.whatsapp
+          ? `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(text)}`
           : '';
       if (url) {
         window.open(url, '_blank', 'noopener');
@@ -702,23 +971,6 @@
     });
   }
 
-  /* ── короб в герое следит за курсором ───────────────────── */
-  function initCrate() {
-    const crate = $('.crate');
-    const tilt = $('.crate__tilt');
-    if (!crate || !tilt || CALM) return;
-    const area = $('.hero') || crate;
-    area.addEventListener('pointermove', (e) => {
-      const r = area.getBoundingClientRect();
-      tilt.style.setProperty('--ty', ((e.clientX - r.left) / r.width - 0.5) * 22 + 'deg');
-      tilt.style.setProperty('--tx', (0.5 - (e.clientY - r.top) / r.height) * 16 + 'deg');
-    });
-    area.addEventListener('pointerleave', () => {
-      tilt.style.setProperty('--ty', '0deg');
-      tilt.style.setProperty('--tx', '0deg');
-    });
-  }
-
   /* ── старт ──────────────────────────────────────────────── */
   document.addEventListener('DOMContentLoaded', () => {
     fillConfig();
@@ -727,7 +979,10 @@
     initFinder();
     initCatalog();
     initOrder();
-    initCrate();
+    initRig();
+    initMagnet();
+    initProgress();
+    initParallax();
     initReveal();
     initCount();
     paintCart();

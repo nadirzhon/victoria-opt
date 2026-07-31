@@ -3,29 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Виктория Групп — оптовый склад строительной химии</title>
-<meta name="description" content="Монтажные пены, герметики, клеи, скотчи, плёнки и расходники оптом. Tytan, Kudo, Rich, Момент. 617 позиций, отгрузка коробами.">
+<title>Стройфлекс — оптовый склад строительной химии</title>
+<meta name="description" content="Монтажные пены, герметики, клеи, скотчи, плёнки и расходники оптом. Tytan, Kudo, Rich, Момент. 617 позиций, отгрузка коробами, доставка на следующий день.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Стройфлекс — оптовый склад строительной химии">
+<meta property="og:description" content="617 позиций: пены, герметики, клеи, скотчи, плёнки. Отгрузка коробами, доставка на следующий день, заказ от 50 000 ₽.">
+<meta name="theme-color" content="#08090B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23141618'/><text x='16' y='23' font-family='Arial Narrow,sans-serif' font-weight='700' font-size='20' fill='%23F2C200' text-anchor='middle'>В</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2308090B'/><path d='M0 0h32v23l-8 9H0z' fill='%23FFC400'/><text x='15' y='24' font-family='Arial Narrow,sans-serif' font-weight='700' font-size='21' fill='%2308090B' text-anchor='middle'>С</text></svg>">
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
+<div class="progress" aria-hidden="true"></div>
 
 <header class="top">
   <div class="shell top__in">
-    <a class="logo" href="index.html">Виктория<span>·</span>Групп</a>
+    <a class="logo" href="index.html">
+      <span class="logo__mark" aria-hidden="true">С</span>
+      <span><b>Строй</b><i>флекс</i></span>
+    </a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav">Меню</button>
     <nav id="nav">
-      <a href="catalog.html">Каталог<span data-cart-badge></span></a>
+      <a href="catalog.html">Каталог</a>
       <a href="#brands">Бренды</a>
-      <a href="#groups">Товарные группы</a>
+      <a href="#groups">Группы</a>
       <a href="#terms">Условия</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <a class="top__phone" href="#" data-vg="phone">+7 000 000-00-00</a>
+    <a class="top__phone" href="#" data-sf="phone">+7 995 788-62-72</a>
     <button class="cartbtn" type="button" data-open-order>Заявка <b>0</b></button>
   </div>
 </header>
@@ -33,44 +42,41 @@
 
 <main id="main">
 
-  <!-- ── герой: рабочий поиск по прайсу ───────────────────── -->
+  <!-- ── герой: ночной склад ──────────────────────────────── -->
   <section class="hero">
+    <div class="hero__sky" aria-hidden="true"></div>
+    <div class="hero__floor" aria-hidden="true"></div>
+    <div class="hero__beam" aria-hidden="true"></div>
+    <div class="dust" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+
     <div class="shell hero__grid">
       <div>
-        <p class="eyebrow" data-vg="tagline">Оптовый склад строительной химии</p>
-        <h1>Пена, герметик, скотч<em>оптом, коробами</em></h1>
+        <p class="pill"><span class="pill__dot"></span><span data-stock-count>449</span> позиций на складе прямо сейчас</p>
+        <h1>
+          <u>Пена, герметик,<br>скотч</u>
+          <em>оптом, коробами</em>
+        </h1>
         <p class="hero__lead">
-          Поставляем магазинам, монтажным бригадам и подрядчикам.
-          Найдите позицию в прайсе, соберите заявку — назовём цену на весь список сразу.
+          Склад строительной химии и расходников для магазинов, монтажных бригад
+          и подрядчиков. Найдите позицию в прайсе, соберите заявку —
+          назовём цену на весь список сразу.
         </p>
+        <div class="hero__cta">
+          <a class="btn btn--signal" href="catalog.html" data-magnet>Открыть каталог</a>
+          <a class="btn btn--onink" href="#" data-sf-link="telegram" data-magnet>Написать в Telegram</a>
+        </div>
         <div class="hero__facts">
           <div class="fact"><b data-count data-total>617</b><span>позиций в прайсе</span></div>
           <div class="fact"><b data-count data-cats-count>19</b><span>товарных групп</span></div>
-          <div class="fact"><b data-count data-stock-count>449</b><span>позиций на складе</span></div>
+          <div class="fact"><b data-count data-brands-count>30</b><span>брендов</span></div>
         </div>
       </div>
-      <div class="crate" aria-hidden="true">
-        <div class="crate__tilt">
-          <div class="crate__box">
-            <div class="crate__f crate__f--front">
-              <span class="crate__warn"></span>
-              <span class="crate__mark">Виктория Групп</span>
-              <span class="crate__pack">12</span>
-              <span class="crate__sub">штук в коробе</span>
-            </div>
-            <div class="crate__f crate__f--back">
-              <span class="crate__mark">Не кантовать</span>
-              <span class="crate__sub">хранить в сухом месте</span>
-            </div>
-            <div class="crate__f crate__f--right">
-              <span class="crate__sub">монтажная пена · герметик</span>
-            </div>
-            <div class="crate__f crate__f--left">
-              <span class="crate__sub">скотч · плёнка · клей</span>
-            </div>
-            <div class="crate__f crate__f--top"><span class="crate__tape"></span></div>
-            <div class="crate__f crate__f--bottom"></div>
-          </div>
+
+      <div class="rig" aria-hidden="true">
+        <div class="rig__tilt">
+          <div class="rig__spin" data-rig></div>
         </div>
       </div>
     </div>
@@ -79,11 +85,12 @@
       <div class="finder">
         <div class="finder__box">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <circle cx="9" cy="9" r="6.2" stroke="#141618" stroke-width="2"/>
-            <path d="M13.6 13.6 18 18" stroke="#141618" stroke-width="2" stroke-linecap="square"/>
+            <circle cx="9" cy="9" r="6.2" stroke="#12151A" stroke-width="2"/>
+            <path d="M13.6 13.6 18 18" stroke="#12151A" stroke-width="2" stroke-linecap="square"/>
           </svg>
           <label class="skip" for="finder-input">Поиск по прайсу</label>
-          <input id="finder-input" type="search" autocomplete="off" placeholder="Найдите позицию: пена tytan 65, силикон белый, скотч 48×50…">
+          <input id="finder-input" type="search" autocomplete="off"
+                 placeholder="Найдите позицию: пена tytan 65, силикон белый, скотч 48×50…">
           <span class="finder__count">617 позиций</span>
         </div>
         <div class="finder__hits" role="listbox" aria-label="Найденные позиции"></div>
@@ -91,8 +98,10 @@
     </div>
   </section>
 
-  <!-- ── четыре ключевых бренда ───────────────────────────── -->
-  <section class="band band--ink" id="brands">
+  <div class="ticker" aria-hidden="true"><div class="ticker__line" data-ticker></div></div>
+
+  <!-- ── ключевые бренды ──────────────────────────────────── -->
+  <section class="band band--night" id="brands">
     <div class="shell">
       <div class="band__head">
         <div>
@@ -101,7 +110,7 @@
         </div>
         <p class="band__note">
           По этим четырём держим самую широкую линейку и стабильный остаток.
-          Остальные бренды — под конкретный запрос.
+          Остальные бренды возим под конкретный запрос.
         </p>
       </div>
       <div class="brands" data-brands data-reveal-kids></div>
@@ -109,14 +118,12 @@
     </div>
   </section>
 
-  <div class="ticker" aria-hidden="true"><div class="ticker__line" data-ticker></div></div>
-
   <!-- ── товарные группы ──────────────────────────────────── -->
-  <section class="band band--paper2" id="groups">
+  <section class="band band--paper" id="groups">
     <div class="shell">
       <div class="band__head">
         <div>
-          <p class="eyebrow">Что есть на складе</p>
+          <p class="eyebrow">Что лежит на складе</p>
           <h2>Товарные группы</h2>
         </div>
         <p class="band__note">
@@ -128,38 +135,105 @@
     </div>
   </section>
 
-  <!-- ── как работаем ─────────────────────────────────────── -->
-  <section class="band" id="terms">
+  <!-- ── условия работы ───────────────────────────────────── -->
+  <section class="band band--void" id="terms">
     <div class="shell">
       <div class="band__head">
         <div>
           <p class="eyebrow">Как работаем</p>
           <h2>Условия</h2>
         </div>
+        <p class="band__note">
+          Простые правила, по которым идёт отгрузка. Всё остальное обсуждаемо —
+          напишите, если ваш случай не укладывается.
+        </p>
       </div>
       <div class="terms" data-reveal-kids>
+
         <div class="term">
-          <h3>Отгружаем коробами</h3>
-          <p>Минимальная единица — короб. Сколько штук внутри, написано у каждой позиции в каталоге: где 6, где 12, где 100.</p>
+          <div class="term__ico">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M15 9h7a6.5 6.5 0 0 1 0 13h-7"/>
+              <path d="M15 9v23M9 22h13M9 27.5h12"/>
+            </svg>
+          </div>
+          <b data-sf="minOrder">от 50 000 ₽</b>
+          <h3>Минимальный заказ</h3>
+          <p>Оптовая цена держится на объёме, поэтому меньше этой суммы не отгружаем.</p>
         </div>
+
         <div class="term">
-          <h3>Цена по запросу</h3>
-          <p>Оптовая сетка зависит от объёма и регулярности отгрузок. Соберите заявку — назовём цену сразу на весь список.</p>
+          <div class="term__ico">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M20 5 34 12v16L20 35 6 28V12z"/>
+              <path d="M6 12l14 7 14-7M20 19v16"/>
+            </svg>
+          </div>
+          <b data-sf="minUnit">от коробки</b>
+          <h3>Минимальная единица</h3>
+          <p>Отгружаем целыми коробами. Сколько штук внутри — написано у каждой позиции.</p>
         </div>
+
         <div class="term">
-          <h3>Наличие и под заказ</h3>
-          <p>То, что лежит на складе, помечено в каталоге. Позиции «под заказ» везём от поставщика — сроки скажем при расчёте.</p>
+          <div class="term__ico">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M3 10h20v16H3zM23 16h7l5 6v4h-12z"/>
+              <circle cx="11" cy="30" r="3.4"/><circle cx="29" cy="30" r="3.4"/>
+            </svg>
+          </div>
+          <b data-sf="delivery">на следующий день</b>
+          <h3>Доставка</h3>
+          <p>Заявку приняли сегодня — товар у вас завтра. Самовывоз со склада в любое рабочее время.</p>
         </div>
+
         <div class="term">
-          <h3>Прайс файлом</h3>
-          <p>Если удобнее работать в таблице — пришлём актуальный прайс в Excel со всеми 617 позициями.</p>
+          <div class="term__ico">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M4 11h32v20H4z"/>
+              <circle cx="20" cy="21" r="5"/>
+              <path d="M10 17v8M30 17v8"/>
+            </svg>
+          </div>
+          <b data-sf="payment">нал / безнал</b>
+          <h3>Оплата</h3>
+          <p data-sf="paymentNote">Наличными по факту. Безналичный расчёт — плюс 20% НДС.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── три шага ─────────────────────────────────────────── -->
+  <section class="band band--paper2" id="how">
+    <div class="shell">
+      <div class="band__head">
+        <div>
+          <p class="eyebrow">Порядок работы</p>
+          <h2>Три шага до отгрузки</h2>
+        </div>
+      </div>
+      <div class="steps" data-reveal-kids>
+        <div class="step">
+          <span class="step__n" aria-hidden="true">01</span>
+          <h3>Собрать заявку</h3>
+          <p>Откройте каталог, отметьте позиции кнопкой «В заявку» и укажите количество коробов. Список хранится в браузере и не теряется.</p>
+        </div>
+        <div class="step">
+          <span class="step__n" aria-hidden="true">02</span>
+          <h3>Получить расчёт</h3>
+          <p>Заявка уходит нам одним сообщением. Считаем весь список сразу и присылаем цены с учётом объёма.</p>
+        </div>
+        <div class="step">
+          <span class="step__n" aria-hidden="true">03</span>
+          <h3>Забрать товар</h3>
+          <p>Согласовали — везём на следующий день или отдаём со склада самовывозом. Оплата наличными или по счёту.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ── контакты ─────────────────────────────────────────── -->
-  <section class="band band--ink" id="contacts">
+  <section class="band band--night" id="contacts">
     <div class="shell">
       <div class="band__head">
         <div>
@@ -167,33 +241,35 @@
           <h2>Контакты и заявка</h2>
         </div>
         <p class="band__note">
-          Позвоните или соберите заявку в каталоге — так быстрее всего:
-          мы сразу видим весь список и считаем цену одним ответом.
+          Быстрее всего — собрать заявку в каталоге: мы сразу видим весь список
+          и отвечаем ценой одним сообщением.
         </p>
       </div>
       <div class="contacts">
         <dl style="margin:0">
-          <div class="cline"><dt>Телефон</dt><dd><a href="#" data-vg="phone">+7 000 000-00-00</a></dd></div>
-          <div class="cline" data-vg-need="whatsapp"><dt>WhatsApp</dt><dd><a href="#" data-vg="whatsapp" target="_blank" rel="noopener">написать</a></dd></div>
-          <div class="cline" data-vg-need="telegram"><dt>Telegram</dt><dd><a href="#" data-vg="telegram" target="_blank" rel="noopener">написать</a></dd></div>
-          <div class="cline" data-vg-need="email"><dt>Почта</dt><dd><a href="#" data-vg="email">почта</a></dd></div>
-          <div class="cline" data-vg-need="address"><dt>Склад</dt><dd data-vg="address"></dd></div>
-          <div class="cline"><dt>Часы работы</dt><dd data-vg="hours"></dd></div>
-          <div class="cline" data-vg-need="minOrder"><dt>Минимальный заказ</dt><dd data-vg="minOrder"></dd></div>
+          <div class="cline"><dt>Телефон</dt><dd><a href="#" data-sf="phone">+7 995 788-62-72</a></dd></div>
+          <div class="cline" data-sf-need="telegram"><dt>Telegram</dt><dd><a href="#" data-sf="telegram" target="_blank" rel="noopener">написать</a></dd></div>
+          <div class="cline" data-sf-need="whatsapp"><dt>WhatsApp</dt><dd><a href="#" data-sf="whatsapp" target="_blank" rel="noopener">написать</a></dd></div>
+          <div class="cline" data-sf-need="email"><dt>Почта</dt><dd><a href="#" data-sf="email">почта</a></dd></div>
+          <div class="cline" data-sf-need="address"><dt>Склад</dt><dd data-sf="address"></dd></div>
+          <div class="cline"><dt>Часы работы</dt><dd data-sf="hours"></dd></div>
+          <div class="cline"><dt>Минимальный заказ</dt><dd data-sf="minOrder"></dd></div>
+          <div class="cline"><dt>Оплата</dt><dd data-sf="paymentNote"></dd></div>
         </dl>
-        <div>
-          <p style="margin:0 0 22px;color:#A8ADB4;font-size:15px">
-            Каталог открыт полностью: названия, фасовка, наличие.
-            Отметьте нужные позиции, укажите количество коробов — и отправьте заявку.
+        <div class="cta-card">
+          <h3>Прайс открыт целиком</h3>
+          <p>
+            617 позиций с фасовкой и наличием. Цен в каталоге нет — оптовая сетка
+            зависит от объёма, поэтому считаем по заявке.
           </p>
-          <a class="btn btn--signal" href="catalog.html">Открыть каталог</a>
+          <a class="btn btn--signal" href="catalog.html" data-magnet>Открыть каталог</a>
+          <a class="btn btn--onink" href="#" data-sf-link="telegram" data-magnet>Написать в Telegram</a>
         </div>
       </div>
     </div>
   </section>
 
 </main>
-
 
 <!-- ── панель собранной заявки ────────────────────────────── -->
 <div class="tray">
@@ -221,6 +297,7 @@
     <div class="modal__body">
       <div class="picked"></div>
       <div class="order-sum"></div>
+      <div class="order-terms"></div>
       <form class="form" novalidate>
         <div class="field">
           <label for="f-name">Как к вам обращаться</label>
@@ -236,12 +313,12 @@
         </div>
         <div class="field field--wide">
           <label for="f-comment">Комментарий (необязательно)</label>
-          <textarea id="f-comment" name="comment" placeholder="Сроки, самовывоз или доставка, что-то ещё"></textarea>
+          <textarea id="f-comment" name="comment" placeholder="Сроки, самовывоз или доставка, форма оплаты"></textarea>
         </div>
         <p class="form__msg"></p>
         <div class="form__foot">
           <button class="btn btn--signal" type="submit">Отправить заявку</button>
-          <p class="form__note">Перезвоним в рабочее время и назовём цену на весь список.</p>
+          <p class="form__note">Ответим в рабочее время и назовём цену на весь список.</p>
         </div>
       </form>
     </div>
@@ -250,15 +327,17 @@
 
 <footer class="foot">
   <div class="shell foot__in">
-    <span>© <span data-year>2026</span> <span data-vg="company">Виктория Групп</span></span>
-    <span data-vg-need="legal" data-vg="legal"></span>
+    <span>© <span data-year>2026</span> <span data-sf="company">Стройфлекс</span></span>
+    <span data-sf-need="legal" data-sf="legal"></span>
     <a href="catalog.html">Каталог</a>
+    <a href="#terms">Условия</a>
     <a href="#contacts">Контакты</a>
   </div>
 </footer>
 
 <script src="assets/config.js"></script>
 <script src="data/products.js"></script>
+<script src="data/photos.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

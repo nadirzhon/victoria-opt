@@ -12,8 +12,9 @@
 // Добавьте сюда адрес сайта, когда он появится.
 const ALLOWED = [
   'https://nadirzhon.github.io',
-  'https://victoria-opt.ru',
-  'https://www.victoria-opt.ru',
+  // когда появится свой домен — впишите его сюда, вместе с вариантом на www
+  // 'https://stroyflex.ru',
+  // 'https://www.stroyflex.ru',
   'http://localhost:8777',
 ];
 
