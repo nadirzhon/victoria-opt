@@ -765,7 +765,6 @@
       CFG.minOrder && `Минимальный заказ ${CFG.minOrder}`,
       CFG.minUnit && `Отгрузка ${CFG.minUnit}`,
       CFG.delivery && `Доставка ${CFG.delivery}`,
-      CFG.paymentNote,
     ].filter(Boolean).map((s) => `<span>${esc(s)}</span>`).join('');
 
     function paintPicked() {
@@ -896,6 +895,7 @@
         `Телефон: ${f.phone}`,
         f.company ? `Компания: ${f.company}` : '',
         f.comment ? `Комментарий: ${f.comment}` : '',
+        `Согласие на обработку персональных данных: дано ${new Date().toLocaleString('ru-RU')}`,
         '',
         `Итого: ${t.positions} поз. · ${t.boxes} кор. · ${t.units} шт`,
         ...lines,
@@ -928,6 +928,16 @@
         m.className = 'form__msg form__msg--err';
         return;
       }
+      // согласие на обработку данных обязательно: 152-ФЗ
+      const consent = $('#f-consent');
+      if (consent && !consent.checked) {
+        m.textContent = 'Отметьте согласие на обработку персональных данных — без него мы не вправе принять заявку.';
+        m.className = 'form__msg form__msg--err';
+        consent.closest('.consent')?.classList.add('is-err');
+        consent.focus();
+        return;
+      }
+      consent?.closest('.consent')?.classList.remove('is-err');
       const text = composeText(f);
       const btn = $('button[type="submit"]', e.target);
       btn.disabled = true;

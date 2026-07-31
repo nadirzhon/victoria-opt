@@ -10,9 +10,7 @@
 <meta property="og:title" content="Каталог — Стройфлекс">
 <meta property="og:description" content="617 позиций оптом: пены, герметики, клеи, скотчи, плёнки. Отгрузка коробами.">
 <meta name="theme-color" content="#08090B">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2308090B'/><path d='M0 0h32v23l-8 9H0z' fill='%23FFC400'/><text x='15' y='24' font-family='Arial Narrow,sans-serif' font-weight='700' font-size='21' fill='%2308090B' text-anchor='middle'>С</text></svg>">
 </head>
@@ -46,7 +44,8 @@
     <p>
       Цены оптовые и зависят от объёма, поэтому в каталоге их нет.
       Отметьте нужные позиции кнопкой «В заявку», укажите количество коробов —
-      посчитаем весь список одним ответом.
+      посчитаем весь список одним ответом. Наличие показано на дату обновления
+      прайса и подтверждается при расчёте.
     </p>
   </div>
 
@@ -127,8 +126,13 @@
         </div>
         <div class="field field--wide">
           <label for="f-comment">Комментарий (необязательно)</label>
-          <textarea id="f-comment" name="comment" placeholder="Сроки, самовывоз или доставка, форма оплаты"></textarea>
+          <textarea id="f-comment" name="comment" placeholder="Сроки, самовывоз или доставка"></textarea>
         </div>
+        <label class="consent field--wide">
+          <input id="f-consent" type="checkbox" required>
+          <span>Согласен на обработку персональных данных и ознакомлен с
+            <a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span>
+        </label>
         <p class="form__msg"></p>
         <div class="form__foot">
           <button class="btn btn--signal" type="submit">Отправить заявку</button>
@@ -144,8 +148,10 @@
     <span>© <span data-year>2026</span> <span data-sf="company">Стройфлекс</span></span>
     <span data-sf-need="legal" data-sf="legal"></span>
     <a href="index.html">Главная</a>
-    <a href="index.html#terms">Условия</a>
     <a href="index.html#contacts">Контакты</a>
+    <a href="privacy.html">Политика конфиденциальности</a>
+    <a href="offer.html">Условия работы</a>
+    <span class="foot__note">Информация на сайте не является публичной офертой. Наличие и цена подтверждаются при расчёте заявки.</span>
   </div>
 </footer>
 

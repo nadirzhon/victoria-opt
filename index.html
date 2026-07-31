@@ -10,9 +10,7 @@
 <meta property="og:title" content="Стройфлекс — оптовый склад строительной химии">
 <meta property="og:description" content="617 позиций: пены, герметики, клеи, скотчи, плёнки. Отгрузка коробами, доставка на следующий день, заказ от 50 000 ₽.">
 <meta name="theme-color" content="#08090B">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2308090B'/><path d='M0 0h32v23l-8 9H0z' fill='%23FFC400'/><text x='15' y='24' font-family='Arial Narrow,sans-serif' font-weight='700' font-size='21' fill='%2308090B' text-anchor='middle'>С</text></svg>">
 </head>
@@ -189,14 +187,14 @@
         <div class="term">
           <div class="term__ico">
             <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4">
-              <path d="M4 11h32v20H4z"/>
-              <circle cx="20" cy="21" r="5"/>
-              <path d="M10 17v8M30 17v8"/>
+              <path d="M9 4h15l7 7v25H9z"/>
+              <path d="M23 4v8h8"/>
+              <path d="M14 20h12M14 26h12M14 32h7"/>
             </svg>
           </div>
-          <b data-sf="payment">нал / безнал</b>
-          <h3>Оплата</h3>
-          <p data-sf="paymentNote">Наличными по факту. Безналичный расчёт — плюс 20% НДС.</p>
+          <b>прайс в Excel</b>
+          <h3>Если удобнее в таблице</h3>
+          <p>Пришлём актуальный прайс файлом со всеми 617 позициями — напишите в Telegram или на почту.</p>
         </div>
 
       </div>
@@ -226,7 +224,7 @@
         <div class="step">
           <span class="step__n" aria-hidden="true">03</span>
           <h3>Забрать товар</h3>
-          <p>Согласовали — везём на следующий день или отдаём со склада: время самовывоза подстроим под вас. Оплата наличными или по счёту.</p>
+          <p>Согласовали — везём на следующий день или отдаём со склада: время самовывоза подстроим под вас.</p>
         </div>
       </div>
     </div>
@@ -255,7 +253,7 @@
           <div class="cline"><dt>Когда приехать</dt><dd data-sf="hours"></dd></div>
           <div class="cline" data-sf-need="hoursNote"><dt>Самовывоз</dt><dd data-sf="hoursNote"></dd></div>
           <div class="cline"><dt>Минимальный заказ</dt><dd data-sf="minOrder"></dd></div>
-          <div class="cline"><dt>Оплата</dt><dd data-sf="paymentNote"></dd></div>
+          <div class="cline"><dt>Доставка</dt><dd data-sf="delivery"></dd></div>
         </dl>
         <div class="cta-card">
           <h3>Прайс открыт целиком</h3>
@@ -314,8 +312,13 @@
         </div>
         <div class="field field--wide">
           <label for="f-comment">Комментарий (необязательно)</label>
-          <textarea id="f-comment" name="comment" placeholder="Сроки, самовывоз или доставка, форма оплаты"></textarea>
+          <textarea id="f-comment" name="comment" placeholder="Сроки, самовывоз или доставка"></textarea>
         </div>
+        <label class="consent field--wide">
+          <input id="f-consent" type="checkbox" required>
+          <span>Согласен на обработку персональных данных и ознакомлен с
+            <a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span>
+        </label>
         <p class="form__msg"></p>
         <div class="form__foot">
           <button class="btn btn--signal" type="submit">Отправить заявку</button>
@@ -331,8 +334,10 @@
     <span>© <span data-year>2026</span> <span data-sf="company">Стройфлекс</span></span>
     <span data-sf-need="legal" data-sf="legal"></span>
     <a href="catalog.html">Каталог</a>
-    <a href="#terms">Условия</a>
     <a href="#contacts">Контакты</a>
+    <a href="privacy.html">Политика конфиденциальности</a>
+    <a href="offer.html">Условия работы</a>
+    <span class="foot__note">Информация на сайте не является публичной офертой. Наличие и цена подтверждаются при расчёте заявки.</span>
   </div>
 </footer>
 
